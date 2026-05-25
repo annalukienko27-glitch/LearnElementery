@@ -242,68 +242,24 @@ async function generateCardsWithAI() {
     const statusDiv = document.getElementById('ai-status');
     const btn = document.getElementById('ai-gen-btn');
     
-    if (currentUserIndex === null) {
-        return alert("Будь ласка, спочатку авторизуйтесь у профілі!");
+    // Пере-проверяем индекс активного юзера перед генерацией
+    currentUserIndex = localStorage.getItem('le_active_user_idx');
+    
+    if (currentUserIndex === null || currentUserIndex === undefined) {
+        statusDiv.innerHTML = `<span style="color: #fdcb6e;">⚠️ Спочатку зайди в "Мій профіль" та введи своє ім'я!</span>`;
+        return;
     }
     
+    currentUserIndex = parseInt(currentUserIndex);
+    
     const text = promptInput.value.trim();
-    if (!text) return alert("Введіть текст або тему для генерації!");
+    if (!text) {
+        alert("Введіть текст або тему для генерації!");
+        return;
+    }
 
-    statusDiv.innerText = "⏳ ШІ думає та створює картки... Зачекайте...";
+    statusDiv.innerText = "⏳ ШІ думає та створює картки... Зачекайте... 🚀";
     btn.disabled = true;
     btn.style.opacity = "0.5";
 
-    // Твой рабочий API-ключ
-    const API_KEY = "AIzaSyCRGGP9pBYUX_x7gGIKX0-gYoEIeK7_Y2E"; 
-    
-    const systemInstruction = "Ти професійний помічник. Створи навчальні флеш-картки. Поверни відповідь СУВОРО у форматі JSON-масиву. Кожен об'єкт має мати два поля: \"t\" (термін) та \"d\" (визначення). Не пиши жодного тексту, окрім JSON. Мова: українська. Приклад: [{\"t\":\"Питання\",\"d\":\"Відповідь\"}]";
-
-    try {
-        // Используем стабильную endpoint v1
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1/models/gemini-1.5-flash:generateContent?key=${API_KEY}`, {
-            method: "POST",
-            headers: { 
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                contents: [{ parts: [{ text: `${systemInstruction}\n\nТема:\n${text}` }] }]
-            })
-        });
-
-        if (!response.ok) {
-            const errData = await response.json();
-            console.error("Помилка від Google API:", errData);
-            throw new Error(`Сервер повернув код ${response.status}`);
-        }
-
-        const data = await response.json();
-        
-        if (!data.candidates || !data.candidates[0].content.parts[0].text) {
-            throw new Error("ШІ повернув порожню відповідь або невірну структуру.");
-        }
-
-        let aiResponseText = data.candidates[0].content.parts[0].text.trim();
-        
-        // Очищаем от возможных символов форматирования markdown
-        aiResponseText = aiResponseText.replace(/```json/g, "").replace(/```/g, "").trim();
-
-        const generatedCards = JSON.parse(aiResponseText);
-
-        if (Array.isArray(generatedCards) && generatedCards.length > 0) {
-            db.users[currentUserIndex].cards = db.users[currentUserIndex].cards.concat(generatedCards);
-            localStorage.setItem('le_db', JSON.stringify(db));
-            
-            statusDiv.innerHTML = `<span style="color: #55efc4;">✅ Успішно створено ${generatedCards.length} карток!</span>`;
-            promptInput.value = ""; 
-        } else {
-            throw new Error("Отриманий текст не є масивом карток.");
-        }
-
-    } catch (error) {
-        console.error("Повна помилка:", error);
-        statusDiv.innerHTML = `<span style="color: #ff4757;">❌ Помилка генерації. Відкрий консоль (F12), щоб подивитися деталі.</span>`;
-    } finally {
-        btn.disabled = false;
-        btn.style.opacity = "1";
-    }
-}
+    const API_KEY = "AIzaSyCRGGP9pBYUX_x7gGIKX0-gYoEIeK7_Y2E";
