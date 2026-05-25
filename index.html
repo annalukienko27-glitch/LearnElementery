@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnElementery — Твій Колір Знань</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+
+    <nav>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <span style="font-size: 25px; cursor: pointer;" onclick="toggleMenu()">🏠</span>
+            <b>LearnElementery</b>
+        </div>
+        <button class="btn" style="background:none; border: 2px solid var(--accent); color:var(--text); border-radius: 20px;" onclick="toggleTheme()">🌓 Тема</button>
+    </nav>
+
+    <div id="menu-overlay" onclick="toggleMenu()"></div>
+    <div id="site-structure">
+        <ul class="menu-list">
+            <li onclick="window.location.href='index.html'">✨ Головна</li>
+            <li onclick="window.location.href='profile.html'">👤 Мій профіль</li>
+            <li onclick="window.location.href='add.html'">➕ Створити картку</li>
+	    <li onclick="window.location.href='ai.html'">🤖 Картки з ШІ</li>
+            <li onclick="logout()" style="color: #ff4757;">🚪 Вийти</li>
+        </ul>
+    </div>
+
+    <div id="home-page">
+        <div class="card-box hero-section" style="max-width: 800px; margin: 100px auto;">
+            <h1 style="font-size: 3.5rem; color: var(--accent); margin: 0; letter-spacing: -1px;">LearnElementery</h1>
+            <p style="font-size: 1.2rem; opacity: 0.8;">Твій персональний простір для ефективного навчання</p>
+            <br>
+            <button class="btn" onclick="window.location.href='profile.html'" style="padding: 15px 40px; font-size: 1.1rem;">Розпочати навчання</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Створити картку — LearnElementery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+
+    <nav>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <span style="font-size: 25px; cursor: pointer;" onclick="toggleMenu()">🏠</span>
+            <b>LearnElementery</b>
+        </div>
+        <button class="btn" style="background:none; border: 2px solid var(--accent); color:var(--text); border-radius: 20px;" onclick="toggleTheme()">🌓 Тема</button>
+    </nav>
+
+    <div id="menu-overlay" onclick="toggleMenu()"></div>
+    <div id="site-structure">
+        <ul class="menu-list">
+            <li onclick="window.location.href='index.html'">✨ Головна</li>
+            <li onclick="window.location.href='profile.html'">👤 Мій профіль</li>
+            <li onclick="window.location.href='add.html'">➕ Створити картку</li>
+	    <li onclick="window.location.href='ai.html'">🤖 Картки з ШІ</li>
+            <li onclick="logout()" style="color: #ff4757;">🚪 Вийти</li>
+        </ul>
+    </div>
+
+    <div id="modal-overlay">
+        <span onclick="closeModal()" style="position:absolute; top:20px; right:30px; color:white; font-size:50px; cursor:pointer; z-index:2200;">&times;</span>
+        <div class="modal-container">
+            <div class="nav-arrow arrow-left" onclick="changeCardAnimated('prev')">&#10094;</div>
+            <div class="big-card" id="main-big-card" onclick="flipModalCard()">
+                <div class="big-card-inner">
+                    <div class="card-face card-front" id="modal-front"></div>
+                    <div class="card-face card-back" id="modal-back"></div>
+                </div>
+            </div>
+            <div class="nav-arrow arrow-right" onclick="changeCardAnimated('next')">&#10095;</div>
+        </div>
+    </div>
+
+    <div class="container" style="margin-top: 40px;">
+        <div id="add-page" class="card-box">
+            <h2>Створити нову картку</h2>
+            <input type="text" id="term" placeholder="Питання / Термін">
+            <input type="text" id="def" placeholder="Відповідь / Визначення">
+            <br><br>
+            <button class="btn" onclick="saveCard()">Додати в колекцію</button>
+            <hr style="opacity: 0.1; margin: 30px 0;">
+            <h3>Прев'ю колекції:</h3>
+            <div id="add-page-cards" class="cards-grid"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
